@@ -1,0 +1,80 @@
+body {
+  font-family: "Libertinus Sans", sans-serif;
+  margin: 0;
+  padding: 2rem;
+  background: #2c2a2a;
+  color: aliceblue;
+}
+
+.habit-card {
+  background: rgb(81, 78, 92);
+  border-radius: 8px;
+  padding: 1rem;
+  margin: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+form {
+  margin-bottom: 1rem;
+  margin: 20px;
+}
+
+input[type='text'] {
+  padding: 0.5rem;
+  font-size: 1rem;
+  margin-right: 0.5rem;
+  background-color: #363434;
+  color: aliceblue;
+}
+
+
+
+button {
+  margin: 1rem;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.9rem;
+  border: none;
+  background: #e42626;
+  color: aliceblue;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  cursor: pointer;
+
+}
+
+button:hover {
+  background: #e69a9a;
+}
+
+input {
+  padding: 0.4rem;
+  font-size: 1rem;
+}
+
+/* styles/styles.css */
+
+.habit-enter {
+  opacity: 0;
+  transform: translateY(10px);
+  animation: fadeInUp 300ms ease-out forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.habit-exit {
+  opacity: 1;
+  animation: fadeOut 200ms ease-in forwards;
+}
+
+@keyframes fadeOut {
+  to {
+    opacity: 0;
+  }
+}
+
