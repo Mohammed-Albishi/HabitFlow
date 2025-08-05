@@ -29,14 +29,14 @@ export default function NewHabitForm({ onSubmit }) {
     e.preventDefault();
     if (!name.trim()) return;
 
-onSubmit({
-  id: generateUUID(),
-  name: name.trim(),
-  history: {},
-  image: image || null,
-  xp: 0,
-  level: 1,
-});
+    onSubmit({
+      id: generateUUID(),
+      name: name.trim(),
+      history: {},
+      image: image || null,
+      xp: 0,
+      level: 1,
+    });
 
     setName('');
     setImage(null);

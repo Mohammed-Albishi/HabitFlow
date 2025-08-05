@@ -1,5 +1,5 @@
 body {
-  font-family: "Libertinus Sans", sans-serif;
+  font-family: 'Libertinus Sans', sans-serif;
   margin: 0;
   padding: 2rem;
   background: #2c2a2a;
@@ -36,7 +36,7 @@ form {
   gap: 0.5rem;
 }
 
-form input[type="text"] {
+form input[type='text'] {
   flex: 1;
   min-width: 200px;
 }
@@ -52,7 +52,6 @@ button {
   padding: 0.5rem 1rem;
   font-size: 1rem;
   cursor: pointer;
-
 }
 
 button:hover {
