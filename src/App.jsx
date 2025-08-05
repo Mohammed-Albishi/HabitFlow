@@ -60,7 +60,7 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
 
   return (
-    <div className="App">
+    <div className="app-container">
       <h1>Habit Flow</h1>
       <NewHabitForm onSubmit={addHabit} />
       <input
