@@ -8,6 +8,7 @@ export default function App() {
     return saved ? JSON.parse(saved) : [];
   });
 
+  const [editedImage, setEditedImage] = useState('');
   const [editingId, setEditingId] = useState(null);
   const [editedName, setEditedName] = useState('');
 
@@ -26,35 +27,56 @@ export default function App() {
   };
 
   // Toggle habit day streak (simplified: toggle today's date in history)
-  const toggleDay = (id, date) => {
-    setHabits((prev) =>
-      prev.map((habit) => {
-        if (habit.id !== id) return habit;
-        const newHistory = { ...habit.history };
-        if (newHistory[date]) {
-          delete newHistory[date];
-        } else {
-          newHistory[date] = true;
-        }
-        return { ...habit, history: newHistory };
-      })
-    );
-  };
+const toggleDay = (id, date) => {
+  setHabits((prev) =>
+    prev.map((habit) => {
+      if (habit.id !== id) return habit;
+
+      const newHistory = { ...habit.history };
+      const isComplete = !!newHistory[date];
+
+      if (isComplete) {
+        delete newHistory[date];
+        return {
+          ...habit,
+          history: newHistory,
+          xp: Math.max((habit.xp || 0) - 10, 0),
+        };
+      } else {
+        newHistory[date] = true;
+        const newXP = (habit.xp || 0) + 10;
+        const level = habit.level || 1;
+
+        return {
+          ...habit,
+          history: newHistory,
+          xp: newXP % 100,
+          level: level + (newXP >= 100 ? 1 : 0),
+        };
+      }
+    })
+  );
+};
+
 
   // Editing
-  const startEditing = (id, currentName) => {
+  const startEditing = (id, name, image) => {
     setEditingId(id);
-    setEditedName(currentName);
+    setEditedName(name);
+    setEditedImage(image || '');
   };
 
   const saveEdit = (id) => {
     setHabits((prev) =>
       prev.map((habit) =>
-        habit.id === id ? { ...habit, name: editedName } : habit
+        habit.id === id
+          ? { ...habit, name: editedName, image: editedImage }
+          : habit
       )
     );
     setEditingId(null);
     setEditedName('');
+    setEditedImage('');
   };
 
   const [searchQuery, setSearchQuery] = useState('');
@@ -81,10 +103,12 @@ export default function App() {
             habit={habit}
             toggleDay={(date) => toggleDay(habit.id, date)}
             onDelete={() => deleteHabit(habit.id)}
-            onEdit={() => startEditing(habit.id, habit.name)}
+            onEdit={() => startEditing(habit.id, habit.name, habit.image)}
             editing={editingId === habit.id}
             editedName={editedName}
             setEditedName={setEditedName}
+            editedImage={editedImage}
+            setEditedImage={setEditedImage}
             saveEdit={() => saveEdit(habit.id)}
           />
         ))}

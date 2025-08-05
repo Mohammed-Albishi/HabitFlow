@@ -14,33 +14,40 @@ export function useHabits() {
   });
 
   const toggleDay = (habitId, date) => {
-    setHabits((prev) =>
-      prev.map((habit) => {
-        if (habit.id !== habitId) return habit;
+  setHabits((prev) =>
+    prev.map((habit) => {
+      if (habit.id !== habitId) return habit;
 
-        const newHistory = { ...habit.history };
-        const isComplete = !!newHistory[date];
+      const newHistory = { ...habit.history };
+      const isComplete = !!newHistory[date];
+      const currentXP = habit.xp ?? 0;
+      const currentLevel = habit.level ?? 1;
 
-        if (isComplete) {
-          delete newHistory[date];
-          return { ...habit, history: newHistory, xp: habit.xp - 10 };
-        } else {
-          newHistory[date] = true;
+      if (isComplete) {
+        delete newHistory[date];
+        return {
+          ...habit,
+          history: newHistory,
+          xp: Math.max(currentXP - 10, 0),
+        };
+      } else {
+        newHistory[date] = true;
 
-          // Level up logic
-          const newXP = habit.xp + 10;
-          const newLevel = habit.level + (newXP >= 100 ? 1 : 0);
+        const newXP = currentXP + 10;
+        const newLevel = currentLevel + Math.floor(newXP / 100);
+        const remainingXP = newXP % 100;
 
-          return {
-            ...habit,
-            history: newHistory,
-            xp: newXP % 100, // XP resets to 0 at each level
-            level: newLevel,
-          };
-        }
-      })
-    );
-  };
+        return {
+          ...habit,
+          history: newHistory,
+          xp: remainingXP,
+          level: newLevel,
+        };
+      }
+    })
+  );
+};
+
 
   useEffect(() => {
     localStorage.setItem('habits', JSON.stringify(habits));
@@ -54,5 +61,5 @@ export function useHabits() {
     }
   }, [habits]);
 
-  return [habits, setHabits];
+  return [habits, setHabits, toggleDay];
 }
